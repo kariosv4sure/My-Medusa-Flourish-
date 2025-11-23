@@ -1,0 +1,99 @@
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Poppins", sans-serif;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #3a0ca3, #7209b7, #f72585, #f48c06);
+  background-size: 300% 300%;
+  animation: gradientShift 15s ease infinite;
+  color: white;
+  overflow-x: hidden;
+  text-align: center;
+  min-height: 100vh;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+h1 {
+  font-size: 2.5em;
+  margin-bottom: 15px;
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.6);
+}
+
+#confession {
+  font-size: 1.4em;
+  margin: 20px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+  max-width: 90%;
+}
+
+#confession.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.heart-btn {
+  font-size: 4em;
+  cursor: pointer;
+  border: none;
+  background: none;
+  transition: transform 0.3s ease;
+  margin-top: 15px;
+}
+
+.heart-btn:hover {
+  transform: scale(1.2);
+}
+
+.heart {
+  position: absolute;
+  font-size: 1.5em;
+  animation: floatUp 5s linear infinite;
+  opacity: 0.8;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translateY(-10vh) scale(1.3); opacity: 0; }
+}
+
+#instructions {
+  font-size: 1em;
+  margin-top: 10px;
+  opacity: 0.8;
+}
+
+@keyframes pulse {
+  0% { text-shadow: 0 0 10px #f72585; }
+  50% { text-shadow: 0 0 30px #ff4d6d, 0 0 50px #f72585; }
+  100% { text-shadow: 0 0 10px #f72585; }
+}
+
+/* sparkle for mouse trail */
+.sparkle {
+  position: absolute;
+  font-size: 14px;
+  pointer-events: none;
+  animation: sparkleFade 0.8s forwards;
+}
+
+@keyframes sparkleFade {
+  0% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-20px) scale(0.5); }
+}
+
+@media screen and (max-width: 500px) {
+  h1 { font-size: 2em; }
+  #confession { font-size: 1.2em; }
+  .heart-btn { font-size: 3em; }
+}

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flourish Edition 💖✨</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <h1>💖 Collins & Flourish 💖</h1>
+  <div id="confession">Click the heart 💖 to see my thoughts...</div>
+  <button class="heart-btn" id="heartBtn">💖</button>
+  <div id="instructions">Keep clicking for vibes & magic 🔥✨🐍</div>
+
+  <!-- Background Music -->
+  <audio id="bgMusic" loop>
+    <source src="{{ url_for('static', filename='Medusa.mp3') }}" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <script>
+    const music = document.getElementById("bgMusic");
+    music.volume = 0.2;
+
+    const messages = [
+      // --- Medusa lyrics snippets with emojis (~50 messages)
+      "You got that kind of glare that makes me stop & stare 😳✨",
+      "I know you're unaware, but girl, you take the air out of my lungs 😍💫",
+      "It isn't fair 😔💖",
+      "I crumble into pieces when you're near 🥺💔",
+      "You're my Medusa 🐍💖",
+      "I'm frozen every time I look at you, love ❄️😳",
+      "Every night, I try to make a move 🌙💌",
+      "But it's like I always turn to stone, woah 🪨😱",
+      "Just one look in your eyes, and I'm paralyzed 😳✨",
+      "Every time by you, love, my Medusa 🐍💖",
+      "I wish I had the nerve to tell you how I feel 🥹💌",
+      "I wish I had the words, but when you're really here 😵‍💫💖",
+      "I always play it off (Play it off) 😏✨",
+      "Why can't I talk? (Talk) 😩💫",
+      "I crumble into pieces when you're near 🥺💖",
+      "You're my Medusa 🐍💫",
+      "I'm frozen every time I look at you, love ❄️💖",
+      "Every night, I try to make a move 🌙✨",
+      "Just one look in your eyes, and I'm paralyzed 😳💖",
+      "Every time by you, love, my Medusa 🐍💫",
+      "Ooh-ooh-ooh-ooh-ooh-ooh-ooh 🎶💖",
+      "My Medusa 🐍✨",
+      "Ooh-ooh-ooh-ooh-ooh 🎵💫",
+      "Just one look in your eyes, and I'm paralyzed 😳💖",
+      "Every time by you, love, my Medusa 🐍💫",
+      // --- Original Flourish messages with emojis
+      "You make my day every time I think of you 🌸💖",
+      "Even when we're apart, your vibe stays with me ✨💫",
+      "Every laugh with you feels like magic 😋💖",
+      "Your smile is my favorite notification 😌💌",
+      "I catch myself thinking of you at random times 💖😳",
+      "Being around you feels like home 🏡💫",
+      "You’re the plot twist I didn’t see coming 😏💖",
+      "If vibes were hearts, I’d be full of you 💞✨",
+      "Even ordinary days feel special with you 🌅💖",
+      "Your voice is my favorite melody 🎶💫",
+      "I never thought someone could get me like you do 😳💖",
+      "Every message from you is a mini celebration 🎉💌",
+      "You make my lazy days feel exciting 🥹💖",
+      "Just thinking of you makes me grin like a fool 😏✨",
+      "You’re the reason my brain sometimes forgets to function 😌💫",
+      "Our chats are my favorite kind of adventure 🌌💖",
+      "Even coffee tastes better when I imagine sharing it with you ☕💜",
+      "You’re the calm in my chaos 💫💖",
+      "Every little thing about you is somehow perfect 😍✨",
+      "I just like… you. That’s it. Plain and simple 🫶💖",
+      "You make my heart do random happy dances 💃💫",
+      "Thinking of you is my favorite distraction 🥰💖",
+      "I wish I could bottle up your energy and carry it everywhere 🌟✨",
+      "You’re my favorite notification 🔔💖",
+      "Life feels brighter with you in my mind 💡💜",
+      "Even a dull day feels like a K-drama scene with you 🎬💫",
+      "Your laugh? Instant mood lifter 😂✨",
+      "You make small moments feel enormous 💞💖",
+      "I never knew I could feel this giddy over texts 😳💫",
+      "You’re the kind of person who makes everything better 💖✨"
+    ];
+
+    let index = 0;
+    const confessionEl = document.getElementById("confession");
+    const heartBtn = document.getElementById("heartBtn");
+    let musicStarted = false;
+
+    heartBtn.addEventListener("click", () => {
+      // Start music on first click
+      if (!musicStarted) {
+        music.play().catch(err => console.log("Autoplay blocked"));
+        musicStarted = true;
+      }
+
+      // Show next message
+      confessionEl.classList.remove("show");
+      setTimeout(() => {
+        confessionEl.textContent = messages[index];
+        confessionEl.classList.add("show");
+
+        // Final messages special effects
+        if (index >= messages.length - 5) {
+          confessionEl.style.animation = "pulse 1s infinite alternate";
+          triggerConfetti();
+          subtleShake();
+        } else {
+          confessionEl.style.animation = "";
+        }
+
+        index = (index + 1) % messages.length;
+      }, 300);
+
+      // Heart explosion effect
+      for (let i = 0; i < 10; i++) {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.top = Math.random() * 100 + "vh";
+        heart.style.animationDuration = 2 + Math.random() * 2 + "s";
+        heart.style.transform = `rotate(${Math.random()*360}deg) scale(${0.5+Math.random()})`;
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 4000);
+      }
+    });
+
+    // Extra effects
+    function triggerConfetti() {
+      for (let i = 0; i < 20; i++) {
+        const confetti = document.createElement("div");
+        confetti.textContent = "✨💫🌸";
+        confetti.style.position = "absolute";
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.top = Math.random() * 100 + "vh";
+        confetti.style.fontSize = (10 + Math.random()*20) + "px";
+        confetti.style.opacity = Math.random();
+        document.body.appendChild(confetti);
+        setTimeout(() => confetti.remove(), 4000);
+      }
+    }
+
+    function subtleShake() {
+      const originalStyle = document.body.style.transform;
+      let i = 0;
+      const shakeInterval = setInterval(() => {
+        const x = (Math.random() - 0.5) * 5;
+        const y = (Math.random() - 0.5) * 5;
+        document.body.style.transform = `translate(${x}px, ${y}px)`;
+        i++;
+        if (i > 5) {
+          clearInterval(shakeInterval);
+          document.body.style.transform = originalStyle;
+        }
+      }, 50);
+    }
+
+    // --- SPARKLE TRAIL FOLLOW MOUSE ---
+    document.addEventListener("mousemove", (e) => {
+      const sparkle = document.createElement("div");
+      sparkle.textContent = "✨";
+      sparkle.className = "sparkle";
+      sparkle.style.left = e.pageX + "px";
+      sparkle.style.top = e.pageY + "px";
+      document.body.appendChild(sparkle);
+      setTimeout(() => sparkle.remove(), 800);
+    });
+  </script>
+</body>
+</html>
